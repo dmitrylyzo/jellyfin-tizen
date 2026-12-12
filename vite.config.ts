@@ -52,6 +52,22 @@ async function modifyIndex(html: string) {
 };
 
 export default defineConfig({
+    build: {
+        emptyOutDir: true,
+        minify: false,
+        outDir: path.resolve(import.meta.dirname, 'dist'),
+        rollupOptions: {
+            output: {
+                entryFileNames: '[name].js',
+                chunkFileNames: '[name].js',
+                assetFileNames: '[name].[ext]'
+            }
+        }
+    },
+    input: [
+        'index.html',
+        'tizen.js'
+    ],
     plugins: [
         viteStaticCopy({
             targets: [
@@ -75,12 +91,12 @@ export default defineConfig({
                 {
                     src: [
                         'config.xml',
-                        'icon.png',
-                        'tizen.js'
+                        'icon.png'
                     ],
                     dest: '.'
                 }
             ]
         })
-    ]
+    ],
+    root: 'src'
 });
