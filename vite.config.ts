@@ -52,6 +52,10 @@ async function modifyIndex(html: string) {
 };
 
 export default defineConfig({
+    build: {
+        emptyOutDir: true,
+        outDir: normalizePath(path.resolve(import.meta.dirname, 'dist'))
+    },
     plugins: [
         viteStaticCopy({
             targets: [
@@ -83,5 +87,6 @@ export default defineConfig({
                 }
             ]
         })
-    ]
+    ],
+    root: 'src'
 });
